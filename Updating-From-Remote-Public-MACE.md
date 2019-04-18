@@ -9,8 +9,8 @@ which should be accompanied by
 ```
 origin https://github.com/heronsystems/OpenMACE.git(fetch)
 origin https://github.com/heronsystems/OpenMACE.git(push)
-public https://github.com/heronsystems/MACE.git(fetch)
-public https://github.com/heronsystems/MACE.git(push)
+public https://github.com/heronsystems/OpenMACE.git(fetch)
+public https://github.com/heronsystems/OpenMACE.git(push)
 ```
 The remote repository name extension is noted as `public`.
 

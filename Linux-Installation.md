@@ -23,7 +23,7 @@ To install various third party libraries needed for MACE, you will also need to 
 ## MACE software prerequisites
 Before compiling MACE from source, you will need a few things. First, you will need Qt ([Download installer from HERE](https://www.qt.io/download-qt-installer?hsCtaTracking=9f6a2170-a938-42df-a8e2-a9f0b1d6cdce%7C6cb0de4f-9bb5-4778-ab02-bfb62735f3e5)) and the Qt Creator IDE that comes with it. MACE currently depends on minimal libraries from Qt, however the easiest way to install MACE is still to use the Qt Creator IDE. Download the default installer and follow the steps. When you get the the components screen, make sure you select `gcc` under the Qt version you prefer (other build options such as Android build components are not required). For most users, the latest version of Qt is sufficient. The screenshot below shows an example of the components menu--note that the version numbers of Qt and gcc may not be up to date, this is just an example:
 
-![QtInstaller_Linux](https://github.com/heronsystems/MACE/blob/master/docs/images/QtInstaller_Linux.png)
+![QtInstaller_Linux](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/QtInstaller_Linux.png)
 
 If you choose to install Qt using a method other than the online installer, you may need to install other build tools. However, this installation has not been tested without using the default Qt installation steps.
 
@@ -38,7 +38,7 @@ If you wish to use a MAVLink simulated vehicle, the ArduPilot simulation has bee
 Clone the Digimesh library distributed by Heron Systems by navigating to wherever you wish to clone the repository. An example would be /_code. In a command prompt:
 ```
 $ cd /_code
-$ git clone https://github.com/heronsystems/MACEDigiWrapper
+$ git clone https://github.com/heronsystems/OpenMACEDigiWrapper
 ```
 In the directory where the wrapper was cloned, create three new directories: `MACEDigiWrapper/lib`, `MACEDigiWrapper/bin`, and `MACEDigiWrapper/include`.
 
@@ -52,15 +52,15 @@ There are two options when building the Digimesh wrapper. Follow the instruction
 #### <a name="digimesh-qt-build"></a> Qt Creator IDE build
 Using the Qt Creator IDE, open the `MACEDigiWrapper.pro` file, making sure to configure the project using a `MinGW` enabled kit. Go to the `Projects` tab and select `Build`.
 
-![Qt_ProjectsTab](https://github.com/heronsystems/MACE/blob/master/docs/images/Qt_ProjectsTab.png)
+![Qt_ProjectsTab](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/Qt_ProjectsTab.png)
 
 Add a build step using the dropdown and select `Make`.
 
-![Qt_MakeDropdown](https://github.com/heronsystems/MACE/blob/master/docs/images/Qt_MakeDropdown.png)
+![Qt_MakeDropdown](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/Qt_MakeDropdown.png)
 
 In the `Make arguments:` box, add `install`. Generated headers and libraries should install to the `/include` and `/lib` directories off the root of the project made prior to building.
 
-![Qt_MakeInstall](https://github.com/heronsystems/MACE/blob/master/docs/images/Qt_MakeInstall.png)
+![Qt_MakeInstall](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/Qt_MakeInstall.png)
 
 #### <a name="digimesh-command-line-build"></a> Command line build
 Navigate to `/MACEDigiWrapper` and use `qmake` to generate Makefiles. Then `make` the libraries and install header files with the following commands:
@@ -98,7 +98,7 @@ Make sure to run `source ~/.bashrc` to have the changes take effect. This edit t
 Clone the MACE repository distributed by Heron Systems by navigating to wherever you wish to clone the repository. An example would be `/_code`. In a command prompt:
 ```
 $ cd /_code
-$ git clone https://github.com/heronsystems/MACE
+$ git clone https://github.com/heronsystems/OpenMACE
 ```
 ### <a name="mace-env-vars"></a> MACE Environment variables
 Similar to the MACEDigiWrapper, we must add an environment variable to build MACE (see the [Digimesh Environment Variables](#digimesh-env-vars) section above). Add an environment variable `MACE_ROOT` set to that root such that `%MACE_ROOT%/include` and `%MACE_ROOT%/lib` resolves to the appropriate directories. Add the following lines to your `~/.bashrc` file:
@@ -127,7 +127,7 @@ After making those directories, go to the `Projects` tab and select `Build`. Add
 
 Using the Qt Creator IDE, open the `MACE/src.pro` file, making sure to configure the project using a `gcc` enabled kit. Next, right click on the top level `src` directory and run `QMake`. Once this finishes, right click and run `Build` on the entire project. Note that this may take a while.
 
-![Qt_RightClick](https://github.com/heronsystems/MACE/blob/master/docs/images/Qt_RightClick.png)
+![Qt_RightClick](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/Qt_RightClick.png)
 
 
 #### <a name="mace-command-line-build"></a> Building with Command Line
@@ -165,7 +165,7 @@ $ yarn run start
 
 If successful, the MACE GUI will run, and you should see a blank map similar to the one below. Note that the `start` command above may take a few moments to actually start the GUI while it waits for the `watch` command to finish, and you may see a white screen while the command finishes.
 
-![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
+![BlankGUI](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/blankGUI.png)
 
 # <a name="ros-setup"></a> (Optional) ROS Setup
 ROS can be used to simulate worlds and sensors. Steps to set up ROS and configure various vehicles can be found in the [ROS Setup](https://github.com/heronsystems/OpenMACE/wiki/ROS-MACE-Setup) wiki page.

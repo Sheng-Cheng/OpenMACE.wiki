@@ -17,7 +17,7 @@ After ROS has installed, in the top level directory of the MACE catkin environme
 echo "source ~/<path>/<to>/<catkin_sim_environment>/devel/setup.bash" >> ~/.bashrc
 source devel/setup.bash
 ```
-Make sure to change `<path>/<to>/<catkin_sim_environment>` to the correct path, pointing to the top level catkin_sim_environment directory. 
+Make sure to change `<path>/<to>/<catkin_sim_environment>` to the correct path, pointing to the top level catkin_sim_environment directory.
 
 If you wish to use ROS with MACE, you will also need to install `octomap` and `tf` libraries. To do so, run the following:
 
@@ -37,7 +37,7 @@ To launch a simulated quad rotor in the same world with a Kinect sensor, you can
 ```bash
 roslaunch sim_gazebo basic_quadrotor.launch paused:=false gui:=true vehicle_id:=1 add_sensors:=true model_name:=kinect world_name:=turtlebot_playground
 ```
-The available launch files can be found in the [launch](https://github.com/heronsystems/MACE/tree/master/catkin_sim_environment/src/sim_gazebo/launch) directory.
+The available launch files can be found in the [launch](https://github.com/heronsystems/OpenMACE/tree/master/catkin_sim_environment/src/sim_gazebo/launch) directory.
 
 ### <a name="multi"></a>Running multiple vehicles
 This simulation environment also supports launching multiple vehicles in the same world. To date, this functionality only pertains to basic quadrotors with default sensors (e.g. kinect, hokuyo, etc.) on Ubuntu operating systems. This script depends on `python-rospkg`, which can be installed using:
@@ -48,7 +48,7 @@ $ sudo apt-get install python-rospkg
 
 To launch multiple vehicles, simply call the `launch_multiple_quad.py` file using Python3 and specifying a configuration file path. For example, from the `catkin_sim_environment/src/sim_gazebo/multi_vehicle/` directory, run:
 ```bash
-python3 launch_multiple_quad.py ./configs/config_1vehicle_hokuyo.json 
+python3 launch_multiple_quad.py ./configs/config_1vehicle_hokuyo.json
 ```
 This will load the simulation parameters from the `config_1vehicle_hokuyo.json` file (in the `/configs` directory). At the time of this writing, the configuration file is as follows:
 ```json
@@ -132,7 +132,7 @@ This will load the simulation parameters from the `config_1vehicle_hokuyo.json` 
     }
 }
 ```
-This configuration will tell subsequent roslaunch commands to enable the Gazebo GUI, add sensors to each quadrotor, load the `turtlebot_playground` world, and launch 1 vehicle. The vehicle (ID = 1) will have a Hokuyo laser sensor. 
+This configuration will tell subsequent roslaunch commands to enable the Gazebo GUI, add sensors to each quadrotor, load the `turtlebot_playground` world, and launch 1 vehicle. The vehicle (ID = 1) will have a Hokuyo laser sensor.
 
 If you wish to add additional vehicles to the configuration, you can modify the `vehicles` dictionary in the config file by adding the vehicle ID and its properties to the `"vehicles"` section of the configuration. An example of the vehicle structure structure is:
 ```json
@@ -165,7 +165,7 @@ If you wish to add additional vehicles to the configuration, you can modify the 
 * downward_cam
 * all_up
 
-Additionally, you can leave an empty string, which will tell the roslaunch files to not spawn any sensors onboard the vehicle with the corresponding ID. 
+Additionally, you can leave an empty string, which will tell the roslaunch files to not spawn any sensors onboard the vehicle with the corresponding ID.
 
 ## <a name="new-config"></a>Generating a new configuration
-As shown above, the configuration file contains a large amount of information that is not relevant to the simulated vehicle. This JSON configuration file is used to not only launch the simulated ROS vehicle, but also to launch a simluated ArduPilot vehicle AND generate the MACE XML configuration file. To make generating this configuration file easier, a GUI application was developed. The GitHub repository is located here: [MACEConfigGenerator](https://github.com/heronsystems/MACEConfigGenerator). Follow the build steps and run steps to generate your own configuration files as required.
+As shown above, the configuration file contains a large amount of information that is not relevant to the simulated vehicle. This JSON configuration file is used to not only launch the simulated ROS vehicle, but also to launch a simluated ArduPilot vehicle AND generate the MACE XML configuration file. To make generating this configuration file easier, a GUI application was developed. The GitHub repository is located here: [MACEConfigGenerator](https://github.com/heronsystems/OpenMACEConfigGenerator). Follow the build steps and run steps to generate your own configuration files as required.

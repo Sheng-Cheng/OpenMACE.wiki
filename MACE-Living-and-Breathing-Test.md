@@ -54,11 +54,11 @@ With the configuration file setup, there are two ways to run the MACE applicatio
 ## <a name="mace-qt"></a> Running with Qt Creator IDE
 Open the Qt Creator IDE and load the `MACE/src.pro` file to load the MACE project. Open the `Projects` tab and select the `Run` option. In the `Command line arguments:` box, enter the relative path from the root `MACE` directory (i.e. where your `MACE_ROOT` environment variable points to) to where your desired XML configuration file is. If this box is left blank, MACE will load the configuration file `MACE/MaceSetup_Configs/Default.xml`. An example screenshot is shown below loading the `Default.xml` file.
 
-![Qt_RunArguments](https://github.com/heronsystems/MACE/blob/master/docs/images/Qt_RunArguments.png)
+![Qt_RunArguments](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/Qt_RunArguments.png)
 
 Once you have added the correct path to your desired configuration file, click the green "Play" button in the bottom left of the GUI to run the MACE application. You should see a command prompt open up and show text similar to that shown below:
 
-![MACE](https://github.com/heronsystems/MACE/blob/master/docs/images/MACE.png)
+![MACE](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACE.png)
 
 
 ## <a name="mace-command-line"></a> Running from command line
@@ -71,7 +71,7 @@ _Note that on Windows, the `./` is not necessary_
 
 If the command executed correctly, you will see text similar to that shown below:
 
-![MACE](https://github.com/heronsystems/MACE/blob/master/docs/images/MACE.png)
+![MACE](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACE.png)
 
 
 # <a name="gui"></a> Running the MACE GUI
@@ -116,11 +116,11 @@ $ yarn run start
 
 If successful, the MACE GUI will run, and you should see a blank map similar to the one below. Note that the `launch`/`start` command above may take a few moments to actually start the GUI while it waits for the watcher to start up, and you may see a white screen while the command finishes.
 
-![BlankGUI](https://github.com/heronsystems/MACE/blob/master/docs/images/blankGUI.png)
+![BlankGUI](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/blankGUI.png)
 
 If there is a connection between the MACE GUI and the MACE instance that was started above, you should see `No vehicles currently available` printing in the MACE terminal about every second (see screenshot). In the next section, we will start a simulated vehicle to display on the GUI and talk to the MACE application.
 
-![NoVehicles](https://github.com/heronsystems/MACE/blob/master/docs/images/NoVehicles.png)
+![NoVehicles](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/NoVehicles.png)
 
 
 # <a name="simulated-vehicle"></a> Running a simulated vehicle
@@ -138,13 +138,13 @@ $ sim_vehicle.py -I 1 --console --out=udp:192.168.1.21:14551 --custom-location=3
 If you run multiple vehicles, the ID's set with the `-I` flag must be unique. In order to use this flag, make sure you have cloned the Heron Systems fork of the Ardupilot directory (see the note in the Installation section of the [ArduPilot Simulation](https://github.com/heronsystems/OpenMACE/wiki/ArduPilot-Simulation) wiki page).
 
 If successful, you should see a terminal window and "console" window appear that resemble the screenshot below:
-![ArduPilotSim](https://github.com/heronsystems/MACE/blob/master/docs/images/ArduPilotSim.png)
+![ArduPilotSim](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/ArduPilotSim.png)
 
 If the configurations were set up correctly, you should see output similar to the following in the MACE terminal:
-![MACEConnectedVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEConnectedVehicle.png)
+![MACEConnectedVehicle](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACEConnectedVehicle.png)
 
 You should also see a connected vehicle in the MACE GUI, similar to the screenshot below. Note that you most likely will not see a mission appear unless you have previously loaded the vehicle with a mission.
-![MACEGUIVehicle](https://github.com/heronsystems/MACE/blob/master/docs/images/MACEGUIVehicle.png)
+![MACEGUIVehicle](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/MACEGUIVehicle.png)
 
 If everything was set up correctly and you see a vehicle on the MACE GUI, try executing a simple command to ensure two-way communications are enabled. "Select" the vehicle by either clicking on its icon on the map, or by clicking the "HUD" on the left hand side of the screen by the vehicle ID. Once selected, an `Arm` button will appear at the bottom of the GUI. Click that button and you should see a message appear in the vehicle "HUD" that says "Arming motors." Once armed, the vehicle icon in the "HUD" should turn green for a few seconds until the motors disarm themselves for inactivity.
 

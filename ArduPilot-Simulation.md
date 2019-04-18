@@ -21,7 +21,7 @@ The ArduPilot SITL simulation requires `MAVProxy`, `Cygwin`, and `JSBSim` to be 
 - [Manual install](#prereqs-manual)
 
 #### <a name="prereqs-automated"></a> Automated install
-Copy the following script into a PowerShell script (save as a `install.ps1`). Execute the script in a PowerShell terminal and once finished, skip to the [Building ArduPilot SITL](#build-sitl) section. If PowerShell is not installed, follow the instructions [HERE](https://docs.microsoft.com/en-us/powershell/scripting/setup/installing-windows-powershell?view=powershell-6) to install. 
+Copy the following script into a PowerShell script (save as a `install.ps1`). Execute the script in a PowerShell terminal and once finished, skip to the [Building ArduPilot SITL](#build-sitl) section. If PowerShell is not installed, follow the instructions [HERE](https://docs.microsoft.com/en-us/powershell/scripting/setup/installing-windows-powershell?view=powershell-6) to install.
 
 <details><summary>install.ps1</summary>
 
@@ -73,10 +73,10 @@ Other builds can be obtained from [http://firmware.ardupilot.org/Tools/MAVProxy/
 ##### <a name="install-cygwin"></a> Cygwin
 [Cygwin](http://www.cygwin.com/) provides the tools and libraries that allow us to rebuild ArduPilot on Windows
 
-1. Download and run the [Cygwin 32-bit installer](https://cygwin.com/setup-x86.exe) or the [Cygwin 64-bit installer](https://cygwin.com/setup-x86_64.exe). 
+1. Download and run the [Cygwin 32-bit installer](https://cygwin.com/setup-x86.exe) or the [Cygwin 64-bit installer](https://cygwin.com/setup-x86_64.exe).
 2. Accept all the prompts (including default file locations) until you reach the _Select Packages_ dialog. There are thousands of packages. The easiest way to find the packages is to search on the name. When you've found a needed package, click on the **Skip** button to select it for download:
 
-![cygwin_skip](https://github.com/heronsystems/MACE/blob/master/docs/images/cygwin_skip.png)
+![cygwin_skip](https://github.com/heronsystems/OpenMACE/blob/master/docs/images/cygwin_skip.png)
 
 3. Select the packages listed below (search using the text in the "Name" field):
 
@@ -164,14 +164,14 @@ pip install empy
 
 With everything installed, now we want to set up directories and paths in Cygwin. To do so:
 
-1. Open and then close Cygwin Terminal from the desktop or start menu icon. 
-      - This will create initialization files for the user in the Cygwin home directory (and display their locations). For example, a user's home directory might be located at `C:\cygwin\home\user_name\`. 
+1. Open and then close Cygwin Terminal from the desktop or start menu icon.
+      - This will create initialization files for the user in the Cygwin home directory (and display their locations). For example, a user's home directory might be located at `C:\cygwin\home\user_name\`.
 2. Navigate the file system to the home directory and open the `.bashrc` file (e.g. `C:\cygwin\home\user_name\.bashrc`).
 3. Add the path to your ArduPilot source to cygwin by adding the following line to the end of `.bashrc`
 ```
 export PATH=$PATH:$HOME/ardupilot/Tools/autotest
 ```
-Note that your source may not be in **$HOME** but in some other fixed path that starts with `/cygdrive/c/Users`. 
+Note that your source may not be in **$HOME** but in some other fixed path that starts with `/cygdrive/c/Users`.
 
 Close and open the Cygwin terminal for the changes to take effect. The **.bashrc** file will be loaded next time you open the Cygwin terminal.
 
@@ -244,7 +244,7 @@ Note for full build options and settings, see the [ArduPilot BUILD.md](https://g
 ***
 
 # <a name="usage"></a> Usage
-To launch the simulation, open a terminal (note: for Windows, open a Cygwin terminal) and change directories into the vehicle type that you wish to launch. To date, this simulation has only been tested with the ArduCopter platform, but theoretically it will work with ArduPlane as well. 
+To launch the simulation, open a terminal (note: for Windows, open a Cygwin terminal) and change directories into the vehicle type that you wish to launch. To date, this simulation has only been tested with the ArduCopter platform, but theoretically it will work with ArduPlane as well.
 
 To launch the simulation, we can simply change directory into your ArduCopter directory and launch the sim_vehicle.py script:
 
@@ -255,7 +255,7 @@ sim_vehicle.py -I 2
 
 * In the above code, `-I 2` tells the simulation to load the `copter_2.parm` file and set the ID to 2. Change this number to change the vehicle ID
 
-Note that to allow for setting the vehicle ID via command line, we had to create new parameters files that explicitly set the ID. These are located in the `ardupilot/Tools/autotest/default_params/MACE_params/` directory. The `MACE_params` directory contains several files named `copter_N.parm`, where N is the vehicle ID number. If you open up one of those files, you should see at the bottom a line that sets the `SYSID_THISMAV` parameter. For example, for sysID 3, you would open `copter_3.parm` and see at the bottom: 
+Note that to allow for setting the vehicle ID via command line, we had to create new parameters files that explicitly set the ID. These are located in the `ardupilot/Tools/autotest/default_params/MACE_params/` directory. The `MACE_params` directory contains several files named `copter_N.parm`, where N is the vehicle ID number. If you open up one of those files, you should see at the bottom a line that sets the `SYSID_THISMAV` parameter. For example, for sysID 3, you would open `copter_3.parm` and see at the bottom:
 
 `SYSID_THISMAV    3`
 
@@ -267,13 +267,13 @@ By default, the simulation outputs data over a machine's loopback address (i.e. 
 
 `sim_vehicle.py -m --out=udp:<your ip address here>:<port number here> -I 2`
 
-Replace `<your ip address here>` with your IP address and `<port number here>` with a port that you wish to receive data on. Typically, this port number is set to 14550 + N, where N is your vehicle ID. 
+Replace `<your ip address here>` with your IP address and `<port number here>` with a port that you wish to receive data on. Typically, this port number is set to 14550 + N, where N is your vehicle ID.
 
-Finally, it is sometimes useful to use the MAVProxy console to visualize what is happening with the simulation. To do so, use the `--console` flag with launching the simulation. Note that this will launch a separate window from your terminal. While helpful, as you launch more simulations, the extra windows become cumbersome. Work is being done to consolidate these consoles.  
+Finally, it is sometimes useful to use the MAVProxy console to visualize what is happening with the simulation. To do so, use the `--console` flag with launching the simulation. Note that this will launch a separate window from your terminal. While helpful, as you launch more simulations, the extra windows become cumbersome. Work is being done to consolidate these consoles.
 
 An example command to launch the simulation with the console, output to a machine via UDP, and set the vehicle ID is as follows:
 
 `sim_vehicle.py --console -m --out=udp:192.168.1.33:14552 -I 2`
 
 
-_One final note:_ you cannot launch two simulation instances with the same ID. The simulation will not crash, however, the last simulation that is launched with a duplicate ID will supersede all previous simulations. In other words, the other simulations with that ID will enter a "Link Down" state and will not be controllable. You will, however, still be able to control the last simulation that was launched.  
+_One final note:_ you cannot launch two simulation instances with the same ID. The simulation will not crash, however, the last simulation that is launched with a duplicate ID will supersede all previous simulations. In other words, the other simulations with that ID will enter a "Link Down" state and will not be controllable. You will, however, still be able to control the last simulation that was launched.

@@ -146,7 +146,7 @@ datumClient = rossvcclient('command_datum');
 armClient = rossvcclient('command_arm');
 takeoffClient = rossvcclient('command_takeoff');
 landClient = rossvcclient('command_land');
-waypointClient = rossvcclient('command_wpt');
+waypointClient = rossvcclient('command_waypoint');
 
 % Example workflow:
 %   1) Set datum
